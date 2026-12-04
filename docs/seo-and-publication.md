@@ -2,7 +2,7 @@
 
 ## 公開URLと生成物
 
-移行先の公開URLは`https://perfectsync.utage.studio/`。旧公開URLは`https://perfectsync.utage.games/`。新ドメインをPages・DNSへ追加済み。公開URLのメタ情報切り替えと旧ホストからの転送は未実施。`https://perfectsync-attacher.pages.dev/`もユーザーにより公開済み。日英READMEと、モデルを含まない待機画面の例を用意する。
+移行先の公開URLは`https://perfectsync.utage.studio/`。旧公開URLは`https://perfectsync.utage.games/`。新ドメインをPages・DNSへ追加済み。旧ホストから新ホストへの301転送を設定済み。公開URLのメタ情報切り替えは未実施。`https://perfectsync-attacher.pages.dev/`もユーザーにより公開済み。日英READMEと、モデルを含まない待機画面の例を用意する。
 
 本番ビルドでは次の静的ページを生成する。画面は共通で、言語ごとの初期HTML・title・descriptionを翻訳する。
 
@@ -64,7 +64,7 @@ Cloudflareが`CF_PAGES_BRANCH`を設定し、その値が`master`以外なら、
 
 ## utage.studioへの移行
 
-`1.1.2-dev.1`で公開URLの既定値・README・関連テストを新ドメインへ変更した。2026年12月4日にcf CLIで既存Pagesへの新ドメイン追加と、`perfectsync-attacher.pages.dev`へのプロキシ付きCNAME追加を実施。HTTPSでルート・英語ページのHTTP 200を確認した。確認時のPages状態はpending、DNS検証はactive。既存の本番配信物は旧URLのcanonicalを保持している。本番への変更コード反映・SITE_URL変更・再ビルド・301転送は未実施。
+`1.1.2-dev.1`で公開URLの既定値・README・関連テストを新ドメインへ変更した。2026年12月4日にcf CLIで既存Pagesへの新ドメイン追加と、`perfectsync-attacher.pages.dev`へのプロキシ付きCNAME追加を実施。HTTPSでルート・英語ページのHTTP 200を確認した。Pages・DNS・証明書検証はactive。既存の本番配信物は旧URLのcanonicalを保持している。本番への変更コード反映・SITE_URL変更・再ビルドは未実施。
 
 1. Cloudflare Pagesの既存プロジェクトの「Custom domains」から`perfectsync.utage.studio`を追加する。DNSだけを先に追加せず、Pagesへの関連付けを行う。外部DNSの場合は案内に従い、`perfectsync-attacher.pages.dev`へのCNAMEを設定する。
 2. ドメインがActiveとなり、HTTPSでアクセスできることを確認する。
@@ -76,3 +76,11 @@ Cloudflareが`CF_PAGES_BRANCH`を設定し、その値が`master`以外なら、
 ドメイン変更でlocalStorageは共有されないため、保存済みの言語選択・アクセス解析への同意は引き継がれない。新ドメインで改めて選択する。
 
 公式手順：[Pagesのカスタムドメイン](https://developers.cloudflare.com/pages/configuration/custom-domains/)、[Bulk Redirects](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/)、[Pagesのリダイレクト制約](https://developers.cloudflare.com/pages/configuration/redirects/)。
+
+### 旧URLからの転送設定（2026年12月4日）
+
+Cloudflare Single Redirectsの`http_request_dynamic_redirect`フェーズに、`http.host eq "perfectsync.utage.games"`だけを対象とするルールを作成した。転送先は`concat("https://perfectsync.utage.studio", http.request.uri.path)`、HTTPステータスは301、`preserve_query_string`はtrue。旧ホストのプロキシ付きDNSとPagesドメインを維持する。
+
+HTTPSのルート・クエリー付き`/en/`、HTTPのクエリー付き`/ja/`で、新ホストの同じパス・クエリーへの301を確認。新ホストのルートと親サイト`https://utage.games/`のHTTP 200も確認した。
+
+設定の識別情報：ルールセット`7cde2e83ffcd4352aef76a3582b691e8`、ルール`93da050df3a84df6bcdf297b6859ff74`。停止する場合はこのルールを無効化する。
