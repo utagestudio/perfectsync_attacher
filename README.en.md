@@ -4,7 +4,7 @@
 
 A web app that adds 52 Perfect Sync expressions to compatible VRoid Studio VRM models. No Unity setup is required: drop a VRM, check the expressions, and save the converted file.
 
-Development version: `1.1.2-dev.2`. The [public app](https://perfectsync.utage.studio/) is hosted on Cloudflare Pages.
+Development version: `1.1.2-dev.3`. The [public app](https://perfectsync.utage.studio/) is hosted on Cloudflare Pages.
 
 ![English waiting screen](docs/images/waiting-en.png)
 

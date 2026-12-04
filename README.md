@@ -4,7 +4,7 @@
 
 VRoid Studio製の対応VRMに、Perfect Sync用の52表情を追加するウェブアプリです。Unityの起動は不要。VRMをドラッグ＆ドロップし、表情を確認して保存できます。
 
-開発版は`1.1.2-dev.2`です。[公開アプリ](https://perfectsync.utage.studio/)はCloudflare Pagesで配信しています。
+開発版は`1.1.2-dev.3`です。[公開アプリ](https://perfectsync.utage.studio/)はCloudflare Pagesで配信しています。
 
 ![日本語の待機画面](docs/images/waiting-ja.png)
 
