@@ -21,7 +21,7 @@ GTM_ID=GTM-YOURID npm run build
 
 許可・拒否は`localStorage`の`perfectsync-attacher.analytics-consent`へ、選択日時・有効期限・コンテナーID・形式バージョンとともに保存する。**保存期間は90日（ユーザー了承済み）**。期限切れ、不正な保存データ、コンテナーID変更時は未選択へ戻す。保存できない環境では、現在のページを開いている間だけ選択を保持する。言語設定とは別の記録で、モデルや操作履歴は保存しない。
 
-公開ドメイン`perfectsync.utage.games`と`perfectsync-attacher.pages.dev`はoriginが異なるため、選択はそれぞれ独立する。同じoriginの別タブで拒否・撤回すると、起動中の計測も停止する。ページを開いたまま90日を超える場合も、期限を確認して停止する。
+移行先の公開ドメイン`perfectsync.utage.studio`と`perfectsync-attacher.pages.dev`はoriginが異なるため、選択はそれぞれ独立する。同じoriginの別タブで拒否・撤回すると、起動中の計測も停止する。ページを開いたまま90日を超える場合も、期限を確認して停止する。
 
 ## 同意後だけ動く計測ページ
 

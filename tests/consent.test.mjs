@@ -50,10 +50,10 @@ test('counted page URLs exclude query, hash and arbitrary paths; cookie cleanup 
       writes.push(value);
     },
   };
-  clearAnalyticsCookies(doc, 'perfectsync.utage.games');
+  clearAnalyticsCookies(doc, 'perfectsync.utage.studio');
   assert.equal(writes.length, 9);
   assert.ok(
-    !writes.some((value) => value.includes('unrelated') || value.includes('domain=.utage.games')),
+    !writes.some((value) => value.includes('unrelated') || value.includes('domain=.utage.studio')),
   );
 });
 test('only the requested GTM container key is accepted; Google CSP sources are conditional', () => {

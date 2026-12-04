@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { languages, siteOrigin, seoHtml, seoPlugin } from '../tools/seo.mjs';
 import { languageFromPath } from '../src/i18n/index.js';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const origin = 'https://perfectsync.utage.games';
+const origin = 'https://perfectsync.utage.studio';
 
 test('SEO configuration accepts only HTTPS origins and supports a disabled public URL', () => {
   assert.equal(siteOrigin(origin + '/'), origin);

@@ -2,7 +2,7 @@
 
 ## 公開URLと生成物
 
-公開URLは`https://perfectsync.utage.games/`。`https://perfectsync-attacher.pages.dev/`もユーザーにより公開済み。日英READMEと、モデルを含まない待機画面の例を用意する。
+移行先の公開URLは`https://perfectsync.utage.studio/`。旧公開URLは`https://perfectsync.utage.games/`。新ドメインの公開環境への反映は未実施。`https://perfectsync-attacher.pages.dev/`もユーザーにより公開済み。日英READMEと、モデルを含まない待機画面の例を用意する。
 
 本番ビルドでは次の静的ページを生成する。画面は共通で、言語ごとの初期HTML・title・descriptionを翻訳する。
 
@@ -25,7 +25,7 @@
 
 Node.jsは`.node-version`に指定した26.12.1を使用する。本番・プレビューの`NODE_VERSION`との整合確認と更新手順は[Node.jsの運用](node-runtime.md)を参照。
 
-Cloudflare Pagesのビルドコマンドは`npm run build`、出力先は`dist`、本番ブランチは`master`を想定する。カスタムドメインとして`perfectsync.utage.games`を設定する。ユーザーによる公開後、両ドメインのHTTP 200とCSP・Referrer-Policy・nosniffを確認した。今回のGTM対応コードはまだ配信していない。
+Cloudflare Pagesのビルドコマンドは`npm run build`、出力先は`dist`、本番ブランチは`master`を想定する。カスタムドメインとして`perfectsync.utage.studio`を追加する。ユーザーによる公開後、両ドメインのHTTP 200とCSP・Referrer-Policy・nosniffを確認した。今回のGTM対応コードはまだ配信していない。
 
 公開URLの既定値は`config/site.js`で管理する。別ドメインで公開する場合は、ファイルを変更するかビルド環境の`SITE_URL`で上書きする。HTTPSのoriginのみを受け付け、パス・認証情報・query・fragmentを含む値ではビルドを停止する。環境変数全体をブラウザーへ公開する仕組みは追加しない。
 
@@ -61,3 +61,18 @@ Cloudflareが`CF_PAGES_BRANCH`を設定し、その値が`master`以外なら、
 ## お問い合わせフォーム
 
 ルートと5言語の初期HTMLに、言語に対応するフォームのリンクを生成する。`config/contact.js`をブラウザーとHTML生成で共有し、productは`PerfectSync Attacher`、versionはpackage.jsonから取得する。HTML属性内の`&`は`&amp;`へエスケープする。日英READMEのリンクはproductのみを渡す。
+
+## utage.studioへの移行
+
+`1.1.2-dev.1`で公開URLの既定値・README・関連テストを新ドメインへ変更した。Cloudflareの設定変更・デプロイ・転送設定は未実施。
+
+1. Cloudflare Pagesの既存プロジェクトの「Custom domains」から`perfectsync.utage.studio`を追加する。DNSだけを先に追加せず、Pagesへの関連付けを行う。外部DNSの場合は案内に従い、`perfectsync-attacher.pages.dev`へのCNAMEを設定する。
+2. ドメインがActiveとなり、HTTPSでアクセスできることを確認する。
+3. 本番環境の`SITE_URL`が旧ドメインを指定していれば、新ドメインへ変更するか削除して既定値を利用する。変更コードを本番へ反映・再ビルドする。
+4. 新ドメインのルート・5言語ページ・canonical・hreflang・OGP・robots.txt・sitemap.xml・404と配信ヘッダーを確認する。
+5. 旧ホストだけを対象にCloudflareのBulk Redirects等で新ドメインへの301転送を設定する。パスとクエリーを維持し、`/en/`などが同じパスへ転送されることを確認する。旧ドメインのDNS・TLSは転送用に維持する。ドメイン単位の転送にはPagesの`_redirects`を使わない。
+6. 利用中ならSearch Consoleの新ドメイン確認・サイトマップ登録、GA4のWebストリームURL・GTMのホスト名条件を確認する。
+
+ドメイン変更でlocalStorageは共有されないため、保存済みの言語選択・アクセス解析への同意は引き継がれない。新ドメインで改めて選択する。
+
+公式手順：[Pagesのカスタムドメイン](https://developers.cloudflare.com/pages/configuration/custom-domains/)、[Bulk Redirects](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/)、[Pagesのリダイレクト制約](https://developers.cloudflare.com/pages/configuration/redirects/)。
