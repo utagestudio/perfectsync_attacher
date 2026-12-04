@@ -135,7 +135,7 @@ export default {
   'consent.settings': 'アクセス解析',
   'consent.title': 'アクセス解析の設定',
   'consent.description':
-    'UTAGE.GAMESは、アクセス数の把握にGoogle Analyticsを使用します。許可するとGoogleへの通信と解析用Cookieの保存が始まります。VRMファイルや変換・保存・プレビューの操作情報は送信しません。',
+    'UTAGE.STUDIOは、アクセス数の把握にGoogle Analyticsを使用します。許可するとGoogleへの通信と解析用Cookieの保存が始まります。VRMファイルや変換・保存・プレビューの操作情報は送信しません。',
   'consent.optional':
     '許可しなくてもすべての機能を利用できます。選択は90日間保存し、ここからいつでも変更できます。',
   'consent.accept': '許可する',

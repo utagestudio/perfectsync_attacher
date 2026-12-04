@@ -132,7 +132,7 @@ export default {
   'consent.settings': '分析设置',
   'consent.title': '访问分析设置',
   'consent.description':
-    'UTAGE.GAMES 使用 Google Analytics 统计访问次数。允许后将开始与 Google 通信并存储分析 Cookie。不会发送 VRM 文件或转换、下载、预览操作信息。',
+    'UTAGE.STUDIO 使用 Google Analytics 统计访问次数。允许后将开始与 Google 通信并存储分析 Cookie。不会发送 VRM 文件或转换、下载、预览操作信息。',
   'consent.optional': '不允许也能使用所有功能。选择会保存 90 天，您可随时在此更改。',
   'consent.accept': '允许',
   'consent.reject': '拒绝／撤回',

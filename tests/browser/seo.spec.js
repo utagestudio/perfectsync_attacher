@@ -13,7 +13,7 @@ test('localized URLs return translated HTML before JavaScript runs', async ({ re
     const html = await response.text();
     expect(html).toContain(`<html lang="${language}">`);
     expect(html).toContain(text);
-    expect(html).toContain(`href="https://perfectsync.utage.games/${language}/"`);
+    expect(html).toContain(`href="https://perfectsync.utage.studio/${language}/"`);
     expect(html).toContain('noindex, nofollow'); // Development server is not indexable.
   }
 });
@@ -34,7 +34,7 @@ test('explicit URL overrides browser and saved preference; back preserves previe
   await expect(page).toHaveURL(/\/zh-Hant\/$/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    'https://perfectsync.utage.games/zh-Hant/',
+    'https://perfectsync.utage.studio/zh-Hant/',
   );
   await expect(page).toHaveTitle(/為 VRM 新增/);
   await page.goBack();
@@ -43,6 +43,6 @@ test('explicit URL overrides browser and saved preference; back preserves previe
   await expect(page.locator('#download')).toHaveAttribute('href', href);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    'https://perfectsync.utage.games/en/',
+    'https://perfectsync.utage.studio/en/',
   );
 });
