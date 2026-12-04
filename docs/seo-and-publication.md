@@ -2,7 +2,7 @@
 
 ## 公開URLと生成物
 
-移行先の公開URLは`https://perfectsync.utage.studio/`。旧公開URLは`https://perfectsync.utage.games/`。新ドメインをPages・DNSへ追加済み。旧ホストから新ホストへの301転送を設定済み。公開URLのメタ情報切り替えは未実施。`https://perfectsync-attacher.pages.dev/`もユーザーにより公開済み。日英READMEと、モデルを含まない待機画面の例を用意する。
+移行先の公開URLは`https://perfectsync.utage.studio/`。旧公開URLは`https://perfectsync.utage.games/`。新ドメインをPages・DNSへ追加済み。旧ホストから新ホストへの301転送を設定済み。公開URLのメタ情報は新ドメインで生成する。`https://perfectsync-attacher.pages.dev/`もユーザーにより公開済み。日英READMEと、モデルを含まない待機画面の例を用意する。
 
 本番ビルドでは次の静的ページを生成する。画面は共通で、言語ごとの初期HTML・title・descriptionを翻訳する。
 
@@ -25,7 +25,7 @@
 
 Node.jsは`.node-version`に指定した26.12.1を使用する。本番・プレビューの`NODE_VERSION`との整合確認と更新手順は[Node.jsの運用](node-runtime.md)を参照。
 
-Cloudflare Pagesのビルドコマンドは`npm run build`、出力先は`dist`、本番ブランチは`master`を想定する。カスタムドメインとして`perfectsync.utage.studio`を追加する。ユーザーによる公開後、両ドメインのHTTP 200とCSP・Referrer-Policy・nosniffを確認した。今回のGTM対応コードはまだ配信していない。
+Cloudflare Pagesのビルドコマンドは`npm run build`、出力先は`dist`、本番ブランチは`master`を想定する。カスタムドメインとして`perfectsync.utage.studio`を追加する。ユーザーによる公開後、両ドメインのHTTP 200とCSP・Referrer-Policy・nosniffを確認した。GTMは既存の`GTM_ID`設定を維持する。
 
 公開URLの既定値は`config/site.js`で管理する。別ドメインで公開する場合は、ファイルを変更するかビルド環境の`SITE_URL`で上書きする。HTTPSのoriginのみを受け付け、パス・認証情報・query・fragmentを含む値ではビルドを停止する。環境変数全体をブラウザーへ公開する仕組みは追加しない。
 
@@ -64,7 +64,7 @@ Cloudflareが`CF_PAGES_BRANCH`を設定し、その値が`master`以外なら、
 
 ## utage.studioへの移行
 
-`1.1.2-dev.1`で公開URLの既定値・README・関連テストを新ドメインへ変更した。2026年12月4日にcf CLIで既存Pagesへの新ドメイン追加と、`perfectsync-attacher.pages.dev`へのプロキシ付きCNAME追加を実施。HTTPSでルート・英語ページのHTTP 200を確認した。Pages・DNS・証明書検証はactive。既存の本番配信物は旧URLのcanonicalを保持している。本番への変更コード反映・SITE_URL変更・再ビルドは未実施。
+`1.1.2-dev.1`で公開URLの既定値・README・関連テストを新ドメインへ変更した。2026年12月4日にcf CLIで既存Pagesへの新ドメイン追加と、`perfectsync-attacher.pages.dev`へのプロキシ付きCNAME追加を実施。HTTPSでルート・英語ページのHTTP 200を確認した。Pages・DNS・証明書検証はactive。既存の本番配信物は旧URLのcanonicalを保持している。その後、本番反映の依頼に基づき本番・プレビューのSITE_URLを新ドメイン、NODE_VERSIONを26.12.1へ更新した。
 
 1. Cloudflare Pagesの既存プロジェクトの「Custom domains」から`perfectsync.utage.studio`を追加する。DNSだけを先に追加せず、Pagesへの関連付けを行う。外部DNSの場合は案内に従い、`perfectsync-attacher.pages.dev`へのCNAMEを設定する。
 2. ドメインがActiveとなり、HTTPSでアクセスできることを確認する。
@@ -87,4 +87,10 @@ HTTPSのルート・クエリー付き`/en/`、HTTPのクエリー付き`/ja/`�
 
 ### ブランド表記の統一
 
-`1.1.2-dev.2`でフッターのリンク先を`https://utage.studio/`へ変更し、リンク表記・5言語の解析同意文・SNS共有画像を`UTAGE.STUDIO`へ統一した。続く`1.1.2-dev.3`で、ユーザー指定によりMITライセンスの著作権者名も`UTAGE.STUDIO`へ変更した。本番へのコード反映は未実施。
+`1.1.2-dev.2`でフッターのリンク先を`https://utage.studio/`へ変更し、リンク表記・5言語の解析同意文・SNS共有画像を`UTAGE.STUDIO`へ統一した。続く`1.1.2-dev.3`で、ユーザー指定によりMITライセンスの著作権者名も`UTAGE.STUDIO`へ変更した。本番反映に向けて1.1.2を確定する。
+
+### 1.1.2の本番反映
+
+ユーザーの依頼に基づき、本番・プレビューの`SITE_URL`を`https://perfectsync.utage.studio`、`NODE_VERSION`を`26.12.1`へ更新した。既存の他の環境変数を維持する。変更前の正常な本番デプロイは`b4c48e74-c7b1-4d4b-aa52-6dd4b2ec5cf7`。GitHubのmaster向けPRをマージコミット方式で反映し、Pagesの本番ビルドと配信物を確認する。
+
+Search Console・GA4・GTMの管理設定は未確認。利用中のサービスでは新ドメインの登録とホスト条件を別途確認する。
