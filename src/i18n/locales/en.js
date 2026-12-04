@@ -139,7 +139,7 @@ export default {
   'consent.settings': 'Analytics settings',
   'consent.title': 'Access analytics settings',
   'consent.description':
-    'UTAGE.GAMES uses Google Analytics to count visits. Allowing analytics starts communication with Google and stores analytics cookies. VRM files and conversion, download or preview activity are not sent.',
+    'UTAGE.STUDIO uses Google Analytics to count visits. Allowing analytics starts communication with Google and stores analytics cookies. VRM files and conversion, download or preview activity are not sent.',
   'consent.optional':
     'All features work without analytics. Your choice is saved for 90 days and can be changed here at any time.',
   'consent.accept': 'Allow',

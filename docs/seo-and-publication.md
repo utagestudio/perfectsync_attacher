@@ -84,3 +84,7 @@ Cloudflare Single Redirectsの`http_request_dynamic_redirect`フェーズに、`
 HTTPSのルート・クエリー付き`/en/`、HTTPのクエリー付き`/ja/`で、新ホストの同じパス・クエリーへの301を確認。新ホストのルートと親サイト`https://utage.games/`のHTTP 200も確認した。
 
 設定の識別情報：ルールセット`7cde2e83ffcd4352aef76a3582b691e8`、ルール`93da050df3a84df6bcdf297b6859ff74`。停止する場合はこのルールを無効化する。
+
+### ブランド表記の統一
+
+`1.1.2-dev.2`でフッターのリンク先を`https://utage.studio/`へ変更し、リンク表記・5言語の解析同意文・SNS共有画像を`UTAGE.STUDIO`へ統一した。MITライセンスの著作権者名は既存指定の`UTAGE.GAMES`を維持する。本番へのコード反映は未実施。
